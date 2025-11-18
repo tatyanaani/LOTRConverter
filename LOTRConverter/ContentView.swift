@@ -14,8 +14,8 @@ struct ContentView: View {
     @State var leftAmount = ""
     @State var rightAmount = ""
     
-    @State var leftCurrency: Currency = .silverPiece
-    @State var rightCurrency: Currency = .goldPiece
+    @AppStorage("left_cur") var leftCurrency: Currency = .silverPiece
+    @AppStorage("right_cur") var rightCurrency: Currency = .goldPiece
     
     @State var showSelectCurrency = false
     

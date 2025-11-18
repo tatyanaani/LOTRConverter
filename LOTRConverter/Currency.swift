@@ -6,15 +6,25 @@
 //
 import SwiftUI
 
-enum Currency: Double , CaseIterable, Identifiable {
+enum Currency: String , CaseIterable, Identifiable {
         
-    case copperPenny = 6400
-    case silverPenny = 64
-    case silverPiece = 16
-    case goldPenny = 4
-    case goldPiece = 1
+    case copperPenny
+    case silverPenny
+    case silverPiece
+    case goldPenny
+    case goldPiece
     
     var id: Currency { self }
+    
+    var rate: Double {
+        switch self {
+        case .copperPenny: 6400
+        case .silverPenny: 64
+        case .silverPiece: 16
+        case .goldPenny: 4
+        case .goldPiece: 1
+        }
+    }
     
     var image: ImageResource {
         switch self {
@@ -51,7 +61,7 @@ enum Currency: Double , CaseIterable, Identifiable {
             return " "
         }
         
-        let convertedAmount = (doubleAmount / self.rawValue) * currency.rawValue
+        let convertedAmount = (doubleAmount / self.rate) * currency.rate
         
         return String(format: "%.2f", convertedAmount)
     }
