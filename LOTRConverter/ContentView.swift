@@ -19,8 +19,8 @@ struct ContentView: View {
     
     @State var showSelectCurrency = false
     
-    @FocusState var leftTyping
-    @FocusState var rightTyping
+    @FocusState var leftTyping: Bool
+    @FocusState var rightTyping: Bool
     
     let currencyTip = CurrencyTip()
     
@@ -30,6 +30,10 @@ struct ContentView: View {
             Image(.background)
                 .resizable()
                 .ignoresSafeArea()
+                .onTapGesture {
+                    leftTyping = false
+                    rightTyping = false
+                }
             
             VStack {
                 // pranc pony image
